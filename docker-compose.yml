@@ -39,7 +39,7 @@ services:
     restart: unless-stopped
 
   postgres:
-    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     container_name: condoguard-postgres
     ports:
       - "127.0.0.1:5432:5432"
@@ -79,7 +79,7 @@ services:
   # Bancos descartáveis para testes (dados em memória, só em 127.0.0.1).
   # Uso: make test-db-up && make test-integration
   postgres-test:
-    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
     container_name: condoguard-postgres-test
     profiles: ["test"]
     ports:
